@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shakshi-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 30
+    healthCheckPath: /
+    envVars:
+      - key: IG_PAGE_ID
+        sync: false
+      - key: IG_ACCESS_TOKEN
+        sync: false
+      - key: IG_VERIFY_TOKEN
+        sync: false
+      - key: IG_APP_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: GRAPH_API_VERSION
+        value: v21.0
+      - key: PYTHON_VERSION
+        value: 3.11.9
